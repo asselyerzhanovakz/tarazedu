@@ -84,3 +84,10 @@ Streamlit Cloud main file path must be `app.py`.
 If OSM lists fewer schools than the ~115 reported for Taraz, add the rest to `data/schools_extra.csv`
 (columns: `name,lat,lon,tier,capacity,shifts`). Get coordinates by geocoding addresses and checking each point on a map.
 `scripts/fetch_data.py` merges the file automatically.
+
+## Getting all ~115 schools
+
+1. `python scripts/fetch_data.py` pulls every school mapped in OSM and prints how many it found.
+2. Add the missing ones to `data/school_addresses.csv` (name, address, tier, capacity, shifts). Addresses in that file are unverified starting points.
+3. `python scripts/geocode_schools.py` writes `data/schools_extra.csv` and a `data/schools_to_review.csv` for anything it could not place.
+4. Check every point on a map, fix coordinates by hand, then rerun `fetch_data.py`.
