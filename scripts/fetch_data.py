@@ -63,6 +63,10 @@ PLACE_QUERIES = [
 ]
 TOTAL_CHILDREN = 94_150          # city-wide school-age children, as provided
 CHILD_SHARE = 0.33               # ASSUMED; only used to fill pop_k/child_share columns for data.py
+EXPECTED_SCHOOLS = 115           # reported city-wide total (80 state + 35 private); used only for a coverage warning
+# Reported aggregates: ~75 of 80 state schools run two shifts, 23 of 35 private schools run one.
+# Applied as a per-sector DEFAULT (flagged "assumed"); replace with real per-school data when available.
+DEFAULT_SHIFTS = {"state": 2, "private": 1}
 DEFAULT_CAPACITY = 900           # used ONLY when OSM has no capacity tag (flagged "assumed")
 
 # Residential building types and an assumed number of storeys when OSM has no
@@ -199,12 +203,17 @@ def fetch_schools(poly) -> pd.DataFrame:
         "lon": pts.x.values,
         "tier": [tier_of(n) for n in names],
         "capacity": cap.fillna(DEFAULT_CAPACITY).astype(int).values,
-        "shifts": 1,                                              # set 2 where a school runs two shifts
+        "shifts": [DEFAULT_SHIFTS["private" if p == "private" else "state"] for p in col(g, "operator:type").fillna("").str.lower()],
+        "shifts_source": "assumed (sector default)",
         "capacity_source": np.where(cap.notna(), "osm", "assumed"),
         "tier_source": "name heuristic",
         "osm_id": [f"{i[0]}/{i[1]}" for i in g.index],
     })
-    return dedupe(df)
+    df = dedupe(df)
+    if len(df) < 0.7 * EXPECTED_SCHOOLS:
+        log(f"WARNING: OSM has {len(df)} schools vs ~{EXPECTED_SCHOOLS} reported for the city. "
+            "Coverage is incomplete: add the missing schools to data/schools_extra.csv (see README).")
+    return df
 
 
 def fetch_amenities(poly) -> pd.DataFrame:
@@ -368,6 +377,13 @@ def main() -> None:
     boundary_gdf.to_file(OUT / "city_boundary.geojson", driver="GeoJSON")
 
     schools = fetch_schools(poly)
+    extra = OUT / "schools_extra.csv"          # manual additions: name, lat, lon, tier, capacity, shifts
+    if extra.exists():
+        add = pd.read_csv(extra)
+        add["capacity_source"] = add.get("capacity_source", "manual")
+        add["tier_source"] = add.get("tier_source", "manual")
+        schools = dedupe(pd.concat([schools, add], ignore_index=True))
+        log(f"merged {len(add)} schools from {extra.name}")
     amenities = fetch_amenities(poly)
     save_points(schools, "schools")
     save_points(amenities, "amenities")

@@ -78,3 +78,9 @@ python scripts/fetch_data.py
 
 This writes `data/*.csv` and `data/travel_matrix.csv`. Commit the `data/` folder; the deployed app only needs `requirements.txt`.
 Streamlit Cloud main file path must be `app.py`.
+
+## Missing schools
+
+If OSM lists fewer schools than the ~115 reported for Taraz, add the rest to `data/schools_extra.csv`
+(columns: `name,lat,lon,tier,capacity,shifts`). Get coordinates by geocoding addresses and checking each point on a map.
+`scripts/fetch_data.py` merges the file automatically.
