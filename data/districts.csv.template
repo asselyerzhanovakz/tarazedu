@@ -1,0 +1,16 @@
+district,lat,lon,pop_k,child_share,is_periphery
+Sholdala,42.8455,71.298,15.0,0.36,True
+Kumshagal,42.862,71.335,12.0,0.35,True
+Sakhposelok,42.921,71.435,12.0,0.33,True
+Baiterek (13),42.885,71.332,22.0,0.38,True
+Uly Dala (15),42.8805,71.321,28.0,0.4,True
+Karasu (5),42.8935,71.352,18.0,0.31,False
+Solnechny,42.884,71.344,18.0,0.32,False
+Center-North,42.908,71.385,15.0,0.28,False
+Akbulak (1),42.8975,71.368,18.0,0.3,False
+Center,42.9,71.377,25.0,0.27,False
+Saltanat (4),42.8955,71.359,20.0,0.31,False
+Astana (12),42.891,71.345,25.0,0.34,False
+Talas (3),42.892,71.363,18.0,0.3,False
+Zhailau (6),42.889,71.356,20.0,0.31,False
+Samal (7),42.887,71.361,22.0,0.32,False

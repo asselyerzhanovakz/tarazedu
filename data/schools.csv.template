@@ -1,0 +1,12 @@
+name,lat,lon,tier,capacity
+NIS PhM Taraz,42.8825,71.3265,top,720
+BIL Taraz,42.9045,71.381,top,600
+Daryn Boarding School,42.899,71.374,top,500
+Gymnasium 40,42.8985,71.3795,strong,1200
+Gymnasium 8,42.9015,71.372,strong,1100
+School-Gymnasium 24,42.893,71.354,strong,1300
+School 55,42.843,71.295,regular,900
+School 56,42.8605,71.331,regular,850
+School 70,42.851,71.31,regular,1000
+School 23,42.9195,71.432,regular,950
+School 18,42.906,71.391,regular,1000

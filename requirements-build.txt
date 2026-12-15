@@ -1,0 +1,7 @@
+# Only for scripts/fetch_data.py (run locally, NOT on Streamlit Cloud)
+-r requirements.txt
+osmnx>=2.0
+geopandas>=1.0
+networkx>=3.3
+scipy>=1.13
+shapely>=2.0

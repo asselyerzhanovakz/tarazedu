@@ -1,0 +1,14 @@
+field,description,unit,current_status,required_validation
+district,Study area name,text,User-provided,Match official geography
+lat,Latitude of study-area representative point,degrees,User-provided,Verify coordinate and point definition
+lon,Longitude of study-area representative point,degrees,User-provided,Verify coordinate and point definition
+pop_k,Estimated total population,thousands,User-provided,Obtain official source and reference year
+child_share,Assumed share of children,proportion,User-provided,Replace with age-specific population
+children,Estimated child population,persons,Derived,Recalculate from official data
+school_name,School name,text,User-provided,Verify institution identity and status
+school_lat,School latitude,degrees,User-provided,Geocode and field-check
+school_lon,School longitude,degrees,User-provided,Geocode and field-check
+tier,School category,text,User-provided,Define reproducible quality criteria
+capacity,School capacity,places,User-provided,Verify design capacity, enrolment and available places separately
+amenity_type,Type of non-school education amenity,text,User-provided,Create complete verified inventory
+travel_time,Estimated journey time,minutes,Model assumption,Replace with routed network and observed travel time

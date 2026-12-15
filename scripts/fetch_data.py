@@ -3,8 +3,8 @@ fetch_data.py - one-off data builder for EduAccess Taraz.
 
 Run ONCE on a machine with internet access (takes a few minutes):
 
-    python fetch_data.py                 # build everything
-    python fetch_data.py --buffer-m 3000 # also include outskirts just outside the admin boundary
+    python scripts/fetch_data.py                 # build everything
+    python scripts/fetch_data.py --buffer-m 3000 # also include outskirts just outside the admin boundary
 
 What it does
 ------------
@@ -99,7 +99,7 @@ DISTRICT_ANCHORS = [
     ("Samal (7)", 42.8870, 71.3610, False),
 ]
 
-OUT = Path(__file__).parent / "data"
+OUT = Path(__file__).resolve().parent.parent / "data"
 ox.settings.use_cache = True      # raw Overpass responses are cached in ./cache
 ox.settings.log_console = False
 
